@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bank Dashboard</title>
+</head>
+<body>
+
+<h1>Bank Transaction System</h1>
+
+<input id="acc" placeholder="Account ID">
+<input id="amt" placeholder="Amount">
+<input id="loc" placeholder="Location">
+
+<button onclick="add()">Add Transaction</button>
+<button onclick="fraud()">Check Fraud</button>
+
+<pre id="output"></pre>
+
+<script>
+async function add() {
+    await fetch('http://localhost:3000/add-transaction', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            account_id: acc.value,
+            amount: amt.value,
+            location: loc.value
+        })
+    });
+    alert("Transaction Added");
+}
+
+async function fraud() {
+    let res = await fetch('http://localhost:3000/fraud');
+    let data = await res.json();
+    output.innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
